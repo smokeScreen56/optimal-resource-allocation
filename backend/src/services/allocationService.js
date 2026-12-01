@@ -2,6 +2,22 @@ import { Allocation } from '../models/Allocation.js';
 import { Student } from '../models/Student.js';
 import { Professor } from '../models/Professor.js';
 import { AppError } from '../utils/AppError.js';
+import { loadValidatedDataset } from './graphService.js';
+import { runKuhnAlgorithm } from '../algorithms/kuhnAlgorithm.js';
+
+export async function executeAlgorithmAndSave(algorithm) {
+  const { students, professors } = await loadValidatedDataset();
+
+  let result;
+  if (algorithm === 'kuhn') {
+    result = runKuhnAlgorithm(students, professors);
+  } else {
+    throw new AppError(`Unsupported or unimplemented algorithm: ${algorithm}`, 400);
+  }
+
+  const saved = await Allocation.create(result);
+  return saved.toObject();
+}
 
 export async function listAllocations() {
   return Allocation.find()
@@ -51,21 +67,23 @@ export async function getAnalyticsSummary() {
       latestAlgorithm: latestRun ? latestRun.algorithmLabel : null
     },
     recentAllocations: allocations.slice(0, 10),
-    comparison: ['kuhn', 'ford-fulkerson', 'min-cost-max-flow'].map((key) => {
-      const run = latestByAlgorithm[key];
-      return run
-        ? {
-            algorithm: run.algorithm,
-            algorithmLabel: run.algorithmLabel,
-            allocatedCount: run.allocatedCount,
-            unallocatedCount: run.unallocatedCount,
-            totalFlow: run.totalFlow,
-            totalCost: run.totalCost,
-            executionTime: run.executionTime,
-            allocationPercentage: run.allocationPercentage,
-            createdAt: run.createdAt
-          }
-        : null;
-    }).filter(Boolean)
+    comparison: ['kuhn', 'ford-fulkerson', 'min-cost-max-flow']
+      .map((key) => {
+        const run = latestByAlgorithm[key];
+        return run
+          ? {
+              algorithm: run.algorithm,
+              algorithmLabel: run.algorithmLabel,
+              allocatedCount: run.allocatedCount,
+              unallocatedCount: run.unallocatedCount,
+              totalFlow: run.totalFlow,
+              totalCost: run.totalCost,
+              executionTime: run.executionTime,
+              allocationPercentage: run.allocationPercentage,
+              createdAt: run.createdAt
+            }
+          : null;
+      })
+      .filter(Boolean)
   };
 }

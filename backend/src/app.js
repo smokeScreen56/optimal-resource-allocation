@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import studentRoutes from './routes/studentRoutes.js';
 import professorRoutes from './routes/professorRoutes.js';
 import preferenceRoutes from './routes/preferenceRoutes.js';
+import algorithmRoutes from './routes/algorithmRoutes.js';
 import allocationRoutes from './routes/allocationRoutes.js';
 import seedRoutes from './routes/seedRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
@@ -33,6 +34,7 @@ export function createApp() {
   app.use('/api/students', studentRoutes);
   app.use('/api/professors', professorRoutes);
   app.use('/api/preferences', preferenceRoutes);
+  app.use('/api/algorithms', algorithmRoutes);
   app.use('/api', allocationRoutes);
   app.use('/api/seed', seedRoutes);
 
