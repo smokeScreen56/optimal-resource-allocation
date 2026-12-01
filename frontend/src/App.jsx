@@ -7,6 +7,7 @@ import { StudentsPage } from './pages/StudentsPage.jsx';
 import { ProfessorsPage } from './pages/ProfessorsPage.jsx';
 import { PreferencesPage } from './pages/PreferencesPage.jsx';
 import { AllocationEnginePage } from './pages/AllocationEnginePage.jsx';
+import { GraphVisualizationPage } from './pages/GraphVisualizationPage.jsx';
 
 function UpcomingModule({ title, phase }) {
   return (
@@ -34,10 +35,7 @@ export default function App() {
           <Route path="/professors" element={<ProfessorsPage refreshKey={refreshKey} />} />
           <Route path="/preferences" element={<PreferencesPage refreshKey={refreshKey} />} />
           <Route path="/engine" element={<AllocationEnginePage refreshKey={refreshKey} />} />
-          <Route
-            path="/graph"
-            element={<UpcomingModule title="Interactive Graph Visualization" phase="Phase 8" />}
-          />
+          <Route path="/graph" element={<GraphVisualizationPage refreshKey={refreshKey} />} />
           <Route
             path="/analytics"
             element={<UpcomingModule title="Results & Performance Analysis" phase="Phase 9" />}
