@@ -1,6 +1,11 @@
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
+import studentRoutes from './routes/studentRoutes.js';
+import professorRoutes from './routes/professorRoutes.js';
+import preferenceRoutes from './routes/preferenceRoutes.js';
+import allocationRoutes from './routes/allocationRoutes.js';
+import seedRoutes from './routes/seedRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 export function createApp() {
@@ -25,9 +30,14 @@ export function createApp() {
     });
   });
 
+  app.use('/api/students', studentRoutes);
+  app.use('/api/professors', professorRoutes);
+  app.use('/api/preferences', preferenceRoutes);
+  app.use('/api', allocationRoutes);
+  app.use('/api/seed', seedRoutes);
+
   app.use(notFoundHandler);
   app.use(errorHandler);
 
   return app;
 }
-

@@ -7,7 +7,7 @@
 
 ## Phase Checklist
 - [x] Phase 1: Project planning, architecture, Express + MongoDB + Vite + Tailwind setup
-- [ ] Phase 2: Database schemas, Student/Professor/Preference CRUD APIs & Frontend management pages
+- [x] Phase 2: Database schemas, Student/Professor/Preference CRUD APIs & Frontend management pages
 - [ ] Phase 3: Graph construction (bipartite graph, flow network, validation)
 - [ ] Phase 4: Kuhn's Algorithm implementation, unit tests & API integration
 - [ ] Phase 5: Ford-Fulkerson Algorithm implementation, unit tests & API integration
@@ -20,4 +20,5 @@
 ## Test & Commit Log
 | Phase | Verification | Commit |
 |-------|-------------|--------|
-| 1 | `/api/health` connected to MongoDB; `vite build` succeeded | Pending commit |
+| 1 | `/api/health` connected to MongoDB; `vite build` succeeded | `0315dbb` |
+| 2 | `crud.test.js` passed (1/1); `vite build` succeeded | Pending commit |

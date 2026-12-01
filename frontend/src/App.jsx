@@ -1,38 +1,48 @@
-import { useEffect, useState } from 'react';
-import axios from 'axios';
+import { useState } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import { Layout } from './components/Layout.jsx';
+import { DashboardPage } from './pages/DashboardPage.jsx';
+import { StudentsPage } from './pages/StudentsPage.jsx';
+import { ProfessorsPage } from './pages/ProfessorsPage.jsx';
+import { PreferencesPage } from './pages/PreferencesPage.jsx';
 
-export default function App() {
-  const [health, setHealth] = useState({ status: 'checking', database: 'unknown' });
-
-  useEffect(() => {
-    axios
-      .get('/api/health')
-      .then((res) => setHealth(res.data))
-      .catch(() => setHealth({ status: 'offline', database: 'disconnected' }));
-  }, []);
-
+function UpcomingModule({ title, phase }) {
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-slate-50">
-      <div className="max-w-lg w-full bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-4">
-          Phase 1 Foundation
-        </div>
-        <h1 className="text-2xl font-bold text-slate-900">Optimal Resource Allocation</h1>
-        <p className="text-sm text-slate-600 mt-2">
-          Network Flow &amp; Maximum Matching System for Student-Professor Allocation.
-        </p>
-        <div className="mt-6 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm space-y-1">
-          <div className="flex justify-between">
-            <span className="text-slate-500">Backend API</span>
-            <span className="font-mono font-medium text-slate-900">{health.status}</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-slate-500">MongoDB</span>
-            <span className="font-mono font-medium text-slate-900">{health.database}</span>
-          </div>
-        </div>
-      </div>
+    <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+        {phase}
+      </span>
+      <h2 className="mt-3 text-xl font-bold text-slate-900">{title}</h2>
+      <p className="mt-2 text-sm text-slate-600">
+        This module will be connected after the backend DAA algorithm modules are built and unit-tested.
+      </p>
     </div>
   );
 }
 
+export default function App() {
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  return (
+    <Routes>
+      <Route element={<Layout onDatasetSeeded={() => setRefreshKey((k) => k + 1)} />}>
+        <Route path="/" element={<DashboardPage refreshKey={refreshKey} />} />
+        <Route path="/students" element={<StudentsPage refreshKey={refreshKey} />} />
+        <Route path="/professors" element={<ProfessorsPage refreshKey={refreshKey} />} />
+        <Route path="/preferences" element={<PreferencesPage refreshKey={refreshKey} />} />
+        <Route
+          path="/engine"
+          element={<UpcomingModule title="Allocation Engine" phase="Phase 7" />}
+        />
+        <Route
+          path="/graph"
+          element={<UpcomingModule title="Interactive Graph Visualization" phase="Phase 8" />}
+        />
+        <Route
+          path="/analytics"
+          element={<UpcomingModule title="Results & Performance Analysis" phase="Phase 9" />}
+        />
+      </Route>
+    </Routes>
+  );
+}
