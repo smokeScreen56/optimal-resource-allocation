@@ -5,6 +5,7 @@ import { AppError } from '../utils/AppError.js';
 import { loadValidatedDataset } from './graphService.js';
 import { runKuhnAlgorithm } from '../algorithms/kuhnAlgorithm.js';
 import { runFordFulkerson } from '../algorithms/fordFulkerson.js';
+import { runMinCostMaxFlow } from '../algorithms/minCostMaxFlow.js';
 
 export async function executeAlgorithmAndSave(algorithm) {
   const { students, professors } = await loadValidatedDataset();
@@ -14,6 +15,8 @@ export async function executeAlgorithmAndSave(algorithm) {
     result = runKuhnAlgorithm(students, professors);
   } else if (algorithm === 'ford-fulkerson') {
     result = runFordFulkerson(students, professors);
+  } else if (algorithm === 'min-cost-max-flow') {
+    result = runMinCostMaxFlow(students, professors);
   } else {
     throw new AppError(`Unsupported or unimplemented algorithm: ${algorithm}`, 400);
   }

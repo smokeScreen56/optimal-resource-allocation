@@ -10,3 +10,8 @@ export const runFordFulkerson = asyncHandler(async (_req, res) => {
   const result = await allocationService.executeAlgorithmAndSave('ford-fulkerson');
   res.status(201).json({ success: true, data: result });
 });
+
+export const runMinCostMaxFlow = asyncHandler(async (_req, res) => {
+  const result = await allocationService.executeAlgorithmAndSave('min-cost-max-flow');
+  res.status(201).json({ success: true, data: result });
+});
