@@ -14,7 +14,7 @@
 - [x] Phase 6: Min-Cost Max-Flow Algorithm implementation, unit tests & API integration
 - [x] Phase 7: Frontend Allocation Engine interface
 - [x] Phase 8: Interactive React Flow Graph Visualization (step-by-step execution)
-- [ ] Phase 9: Analytics, performance charts, history & algorithm comparison
+- [x] Phase 9: Analytics, performance charts, history & algorithm comparison
 - [ ] Phase 10: End-to-end testing, responsiveness, README & final verification
 
 ## Test & Commit Log
@@ -27,4 +27,5 @@
 | 5 | `fordFulkerson.test.js` + full backend suite passed (16/16) | `d67873a` |
 | 6 | `minCostMaxFlow.test.js` + full backend suite passed (22/22) | `d8013b1` |
 | 7 | Allocation Engine UI built (`vite build` + 22/22 tests passed) | `7794cd6` |
-| 8 | React Flow graph & step-by-step visualization built (`vite build` passed) | Pending commit |
+| 8 | React Flow graph & step-by-step visualization built (`vite build` passed) | `226e123` |
+| 9 | Analytics, Recharts comparisons & history built (`vite build` + 22/22 tests passed) | Pending commit |
