@@ -4,6 +4,7 @@ import { Professor } from '../models/Professor.js';
 import { AppError } from '../utils/AppError.js';
 import { loadValidatedDataset } from './graphService.js';
 import { runKuhnAlgorithm } from '../algorithms/kuhnAlgorithm.js';
+import { runFordFulkerson } from '../algorithms/fordFulkerson.js';
 
 export async function executeAlgorithmAndSave(algorithm) {
   const { students, professors } = await loadValidatedDataset();
@@ -11,6 +12,8 @@ export async function executeAlgorithmAndSave(algorithm) {
   let result;
   if (algorithm === 'kuhn') {
     result = runKuhnAlgorithm(students, professors);
+  } else if (algorithm === 'ford-fulkerson') {
+    result = runFordFulkerson(students, professors);
   } else {
     throw new AppError(`Unsupported or unimplemented algorithm: ${algorithm}`, 400);
   }

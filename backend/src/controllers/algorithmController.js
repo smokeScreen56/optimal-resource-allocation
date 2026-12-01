@@ -5,3 +5,8 @@ export const runKuhn = asyncHandler(async (_req, res) => {
   const result = await allocationService.executeAlgorithmAndSave('kuhn');
   res.status(201).json({ success: true, data: result });
 });
+
+export const runFordFulkerson = asyncHandler(async (_req, res) => {
+  const result = await allocationService.executeAlgorithmAndSave('ford-fulkerson');
+  res.status(201).json({ success: true, data: result });
+});

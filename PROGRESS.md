@@ -10,7 +10,7 @@
 - [x] Phase 2: Database schemas, Student/Professor/Preference CRUD APIs & Frontend management pages
 - [x] Phase 3: Graph construction (bipartite graph, flow network, validation)
 - [x] Phase 4: Kuhn's Algorithm implementation, unit tests & API integration
-- [ ] Phase 5: Ford-Fulkerson Algorithm implementation, unit tests & API integration
+- [x] Phase 5: Ford-Fulkerson Algorithm implementation, unit tests & API integration
 - [ ] Phase 6: Min-Cost Max-Flow Algorithm implementation, unit tests & API integration
 - [ ] Phase 7: Frontend Allocation Engine interface
 - [ ] Phase 8: Interactive React Flow Graph Visualization (step-by-step execution)
@@ -23,4 +23,5 @@
 | 1 | `/api/health` connected to MongoDB; `vite build` succeeded | `0315dbb` |
 | 2 | `crud.test.js` passed (1/1); `vite build` succeeded | `fcdcdfb` |
 | 3 | `graphBuilder.test.js` + `crud.test.js` passed (4/4) | `a11b624` |
-| 4 | `kuhnAlgorithm.test.js` + full backend suite passed (10/10) | Pending commit |
+| 4 | `kuhnAlgorithm.test.js` + full backend suite passed (10/10) | `f55ae4c` |
+| 5 | `fordFulkerson.test.js` + full backend suite passed (16/16) | Pending commit |
