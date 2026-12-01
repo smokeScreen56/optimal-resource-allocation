@@ -1,0 +1,23 @@
+# Development Progress — Optimal Resource Allocation
+
+## Proposed Architecture
+- **Frontend (`frontend/`)**: React + Vite + Tailwind CSS + React Router + Axios + `@xyflow/react` (React Flow) + Recharts + Lucide icons.
+- **Backend (`backend/`)**: Node.js + Express.js + Mongoose (MongoDB) with modular separation (`routes/`, `controllers/`, `services/`, `algorithms/`, `models/`, `middleware/`, `utils/`).
+- **Algorithms (`backend/src/algorithms/`)**: Pure JavaScript implementations from scratch (no external graph libraries) for Kuhn's Algorithm ($O(VE)$), Ford-Fulkerson (DFS residual graph), and Min-Cost Max-Flow (Bellman-Ford shortest augmenting paths with negative reverse edges).
+
+## Phase Checklist
+- [x] Phase 1: Project planning, architecture, Express + MongoDB + Vite + Tailwind setup
+- [ ] Phase 2: Database schemas, Student/Professor/Preference CRUD APIs & Frontend management pages
+- [ ] Phase 3: Graph construction (bipartite graph, flow network, validation)
+- [ ] Phase 4: Kuhn's Algorithm implementation, unit tests & API integration
+- [ ] Phase 5: Ford-Fulkerson Algorithm implementation, unit tests & API integration
+- [ ] Phase 6: Min-Cost Max-Flow Algorithm implementation, unit tests & API integration
+- [ ] Phase 7: Frontend Allocation Engine interface
+- [ ] Phase 8: Interactive React Flow Graph Visualization (step-by-step execution)
+- [ ] Phase 9: Analytics, performance charts, history & algorithm comparison
+- [ ] Phase 10: End-to-end testing, responsiveness, README & final verification
+
+## Test & Commit Log
+| Phase | Verification | Commit |
+|-------|-------------|--------|
+| 1 | `/api/health` connected to MongoDB; `vite build` succeeded | Pending commit |
