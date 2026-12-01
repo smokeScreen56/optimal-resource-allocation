@@ -72,3 +72,4 @@ const allocationSchema = new mongoose.Schema(
 );
 
 export const Allocation = mongoose.model('Allocation', allocationSchema);
+

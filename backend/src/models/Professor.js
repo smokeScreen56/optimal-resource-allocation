@@ -38,3 +38,4 @@ const professorSchema = new mongoose.Schema(
 );
 
 export const Professor = mongoose.model('Professor', professorSchema);
+

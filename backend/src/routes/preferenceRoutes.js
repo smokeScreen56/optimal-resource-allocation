@@ -7,3 +7,4 @@ router.get('/', preferenceController.getPreferences);
 router.put('/:studentId', preferenceController.updatePreferences);
 
 export default router;
+

@@ -8,3 +8,4 @@ router.get('/allocations/:id', allocationController.getAllocationById);
 router.get('/analytics', allocationController.getAnalytics);
 
 export default router;
+

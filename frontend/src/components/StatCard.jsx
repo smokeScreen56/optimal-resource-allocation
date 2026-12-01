@@ -24,3 +24,4 @@ export function StatCard({ title, value, subtitle, icon: Icon, accent = 'indigo'
     </div>
   );
 }
+

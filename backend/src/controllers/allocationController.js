@@ -15,3 +15,4 @@ export const getAnalytics = asyncHandler(async (_req, res) => {
   const data = await allocationService.getAnalyticsSummary();
   res.json({ success: true, data });
 });
+

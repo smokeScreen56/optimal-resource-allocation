@@ -46,3 +46,4 @@ export const algorithmApi = {
 export const seedApi = {
   seed: (preset = 'small') => api.post('/seed', { preset }).then((r) => r.data.data)
 };
+

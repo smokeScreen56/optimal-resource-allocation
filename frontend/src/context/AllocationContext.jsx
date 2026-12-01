@@ -42,3 +42,4 @@ export function useAllocation() {
   if (!ctx) throw new Error('useAllocation must be used within AllocationProvider');
   return ctx;
 }
+

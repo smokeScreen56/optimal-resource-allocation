@@ -32,3 +32,4 @@ const studentSchema = new mongoose.Schema(
 );
 
 export const Student = mongoose.model('Student', studentSchema);
+

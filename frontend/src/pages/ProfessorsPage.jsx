@@ -234,3 +234,4 @@ export function ProfessorsPage({ refreshKey }) {
     </div>
   );
 }
+

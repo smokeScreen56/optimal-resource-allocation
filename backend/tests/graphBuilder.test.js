@@ -91,3 +91,4 @@ test('buildFlowNetwork constructs S -> Students -> Professors -> T with reverse 
   assert.equal(p01ToSink.cap, 2);
   assert.equal(p02ToSink.cap, 3);
 });
+

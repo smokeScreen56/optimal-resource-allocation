@@ -9,3 +9,4 @@ router.put('/:id', professorController.updateProfessor);
 router.delete('/:id', professorController.deleteProfessor);
 
 export default router;
+

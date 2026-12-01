@@ -10,3 +10,4 @@ export const updatePreferences = asyncHandler(async (req, res) => {
   const updated = await preferenceService.updateStudentPreferences(req.params.studentId, req.body);
   res.json({ success: true, data: updated });
 });
+

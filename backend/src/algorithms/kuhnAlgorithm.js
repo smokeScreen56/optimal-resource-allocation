@@ -190,3 +190,4 @@ export function runKuhnAlgorithm(students = [], professors = []) {
     residualGraph: null
   };
 }
+

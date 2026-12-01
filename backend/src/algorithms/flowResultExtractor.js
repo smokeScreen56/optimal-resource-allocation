@@ -125,3 +125,4 @@ export function extractFlowAllocations(network, students, professors) {
     totalCost
   };
 }
+

@@ -240,3 +240,4 @@ async function cleanupProfessorFromAllocations(professorId) {
     await alloc.save();
   }
 }
+

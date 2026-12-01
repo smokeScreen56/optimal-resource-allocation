@@ -552,3 +552,4 @@ export function GraphVisualizationPage({ refreshKey }) {
     </div>
   );
 }
+

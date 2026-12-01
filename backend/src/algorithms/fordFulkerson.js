@@ -166,3 +166,4 @@ export function runFordFulkerson(students = [], professors = []) {
     residualGraph: buildResidualGraphPayload(network)
   };
 }
+

@@ -216,3 +216,4 @@ async function cleanupStudentFromAllocations(studentId) {
     await alloc.save();
   }
 }
+

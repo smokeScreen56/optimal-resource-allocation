@@ -20,3 +20,4 @@ export const deleteProfessor = asyncHandler(async (req, res) => {
   const result = await professorService.deleteProfessor(req.params.id);
   res.json({ success: true, data: result });
 });
+

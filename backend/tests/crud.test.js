@@ -182,3 +182,4 @@ test('Professor and Student CRUD + validation + cascade cleanup', async () => {
   assert.equal(seeded.body.data.studentsCreated, 50);
   assert.equal(seeded.body.data.professorsCreated, 10);
 });
+

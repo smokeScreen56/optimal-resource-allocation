@@ -185,3 +185,4 @@ export function runMinCostMaxFlow(students = [], professors = []) {
     residualGraph: buildResidualGraphPayload(network)
   };
 }
+

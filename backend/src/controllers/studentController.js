@@ -20,3 +20,4 @@ export const deleteStudent = asyncHandler(async (req, res) => {
   const result = await studentService.deleteStudent(req.params.id);
   res.json({ success: true, data: result });
 });
+

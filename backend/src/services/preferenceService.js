@@ -45,3 +45,4 @@ export async function updateStudentPreferences(studentIdParam, payload) {
 
   return student.toObject();
 }
+
